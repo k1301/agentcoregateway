@@ -1,0 +1,23 @@
+{
+  "cluster": "agentcore-datadog-poc",
+  "serviceName": "agentcore-customer-adapter",
+  "taskDefinition": "agentcore-customer-adapter",
+  "desiredCount": 1,
+  "launchType": "FARGATE",
+  "platformVersion": "LATEST",
+  "enableExecuteCommand": true,
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "subnets": [
+        "subnet-09bdce5168739b302",
+        "subnet-053c354e12369f280",
+        "subnet-0c2b72bdd24721d7d",
+        "subnet-069cf10a2c971eb05"
+      ],
+      "securityGroups": [
+        "sg-01992c69f053b237a"
+      ],
+      "assignPublicIp": "ENABLED"
+    }
+  }
+}

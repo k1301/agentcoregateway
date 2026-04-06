@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowGatewayInvocation",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:InvokeGateway"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:ap-northeast-2:654251711600:gateway/agentcore-datadog-poc-gateway-ncavienxgl"
+      ]
+    }
+  ]
+}

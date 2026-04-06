@@ -1,0 +1,68 @@
+{
+  "customers": [
+    {
+      "customerId": "CUST-1001",
+      "name": "ABC Manufacturing",
+      "segment": "Enterprise",
+      "owner": "Kim Minseo",
+      "status": "ACTIVE",
+      "lastContactedAt": "2026-03-27T09:30:00Z",
+      "riskLevel": "MEDIUM",
+      "openIssues": 1,
+      "latestIssueSummary": "March invoice contains a line-item mismatch under review.",
+      "contracts": [
+        {
+          "contractId": "CTR-2026-001",
+          "product": "Insight Suite",
+          "status": "ACTIVE",
+          "renewalDate": "2026-09-30",
+          "monthlyRecurringRevenue": 18000,
+          "billingStatus": "CURRENT"
+        }
+      ],
+      "recentOrders": [
+        {
+          "orderId": "ORD-9211",
+          "orderedAt": "2026-03-12",
+          "amount": 5400,
+          "status": "FULFILLED"
+        },
+        {
+          "orderId": "ORD-9288",
+          "orderedAt": "2026-03-25",
+          "amount": 1200,
+          "status": "IN_PROGRESS"
+        }
+      ]
+    },
+    {
+      "customerId": "CUST-1002",
+      "name": "Delta Health",
+      "segment": "Mid-market",
+      "owner": "Lee Jisoo",
+      "status": "AT_RISK",
+      "lastContactedAt": "2026-03-28T02:10:00Z",
+      "riskLevel": "HIGH",
+      "openIssues": 3,
+      "latestIssueSummary": "Two support tickets remain open and renewal approval is delayed.",
+      "contracts": [
+        {
+          "contractId": "CTR-2026-014",
+          "product": "Care Ops",
+          "status": "RENEWAL_PENDING",
+          "renewalDate": "2026-04-15",
+          "monthlyRecurringRevenue": 9500,
+          "billingStatus": "PAST_DUE"
+        }
+      ],
+      "recentOrders": [
+        {
+          "orderId": "ORD-9302",
+          "orderedAt": "2026-03-20",
+          "amount": 800,
+          "status": "ON_HOLD"
+        }
+      ]
+    }
+  ]
+}

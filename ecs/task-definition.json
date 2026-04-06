@@ -1,0 +1,44 @@
+{
+  "family": "agentcore-customer-adapter",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::654251711600:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "customer-rest-adapter",
+      "image": "654251711600.dkr.ecr.ap-northeast-2.amazonaws.com/agentcore-customer-adapter:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "DD_SERVICE",
+          "value": "customer-rest-adapter"
+        },
+        {
+          "name": "DD_ENV",
+          "value": "dev"
+        },
+        {
+          "name": "DD_VERSION",
+          "value": "0.1.0"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/agentcore-customer-adapter",
+          "awslogs-region": "ap-northeast-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

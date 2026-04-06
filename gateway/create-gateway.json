@@ -1,0 +1,20 @@
+{
+  "name": "agentcore-datadog-poc-gateway",
+  "description": "Gateway for the AgentCore + Datadog PoC",
+  "clientToken": "replace-with-unique-client-token",
+  "roleArn": "replace-with-bedrock-agentcore-gateway-role-arn",
+  "protocolType": "MCP",
+  "protocolConfiguration": {
+    "mcp": {
+      "supportedVersions": [
+        "2025-06-18"
+      ],
+      "instructions": "Expose the customer summary tool for the Datadog training PoC.",
+      "searchType": "SEMANTIC"
+    }
+  },
+  "exceptionLevel": "DEBUG",
+  "tags": {
+    "project": "agentcore-datadog-poc"
+  }
+}

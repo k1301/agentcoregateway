@@ -1,0 +1,14 @@
+{
+  "gatewayIdentifier": "replace-with-gateway-id",
+  "name": "customer-summary-openapi-target",
+  "description": "OpenAPI target for the customer summary REST adapter",
+  "clientToken": "replace-with-unique-client-token",
+  "targetConfiguration": {
+    "mcp": {
+      "openApiSchema": {
+        "inlinePayload": "replace-with-minified-openapi-yaml-or-json"
+      }
+    }
+  },
+  "credentialProviderConfigurations": []
+}

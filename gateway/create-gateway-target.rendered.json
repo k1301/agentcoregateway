@@ -1,0 +1,24 @@
+{
+  "gatewayIdentifier": "agentcore-datadog-poc-gateway-ncavienxgl",
+  "name": "customer-summary-openapi-target-https",
+  "description": "OpenAPI target for the customer summary REST adapter",
+  "targetConfiguration": {
+    "mcp": {
+      "openApiSchema": {
+        "inlinePayload": "openapi: 3.0.3\ninfo:\n  title: AgentCore Customer Adapter\n  version: 0.1.0\n  description: Minimal OpenAPI spec for Bedrock AgentCore Gateway demo.\nservers:\n  - url: https://2sos7v5znh.execute-api.ap-northeast-2.amazonaws.com\npaths:\n  /ping:\n    get:\n      operationId: ping\n      summary: Health check\n      responses:\n        '200':\n          description: Service is healthy\n  /customers/{customerId}:\n    get:\n      operationId: getCustomer\n      summary: Get a customer profile\n      parameters:\n        - name: customerId\n          in: path\n          required: true\n          schema:\n            type: string\n      responses:\n        '200':\n          description: Customer profile\n          content:\n            application/json:\n              schema:\n                $ref: '#/components/schemas/Customer'\n        '404':\n          description: Customer not found\n  /customers/{customerId}/contracts:\n    get:\n      operationId: getCustomerContracts\n      summary: Get active contracts for a customer\n      parameters:\n        - name: customerId\n          in: path\n          required: true\n          schema:\n            type: string\n      responses:\n        '200':\n          description: Contracts for the customer\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  customerId:\n                    type: string\n                  contracts:\n                    type: array\n                    items:\n                      $ref: '#/components/schemas/Contract'\n        '404':\n          description: Customer not found\n  /customers/{customerId}/summary:\n    get:\n      operationId: getCustomerSummary\n      summary: Get a compact business summary for agent responses\n      parameters:\n        - name: customerId\n          in: path\n          required: true\n          schema:\n            type: string\n        - name: include_orders\n          in: query\n          schema:\n            type: boolean\n            default: true\n        - name: include_issues\n          in: query\n          schema:\n            type: boolean\n            default: true\n      responses:\n        '200':\n          description: Customer summary for the agent\n          content:\n            application/json:\n              schema:\n                $ref: '#/components/schemas/CustomerSummary'\n        '404':\n          description: Customer not found\ncomponents:\n  schemas:\n    Customer:\n      type: object\n      properties:\n        customerId:\n          type: string\n        name:\n          type: string\n        segment:\n          type: string\n        owner:\n          type: string\n        status:\n          type: string\n        lastContactedAt:\n          type: string\n        riskLevel:\n          type: string\n        openIssues:\n          type: integer\n    Contract:\n      type: object\n      properties:\n        contractId:\n          type: string\n        product:\n          type: string\n        status:\n          type: string\n        renewalDate:\n          type: string\n        monthlyRecurringRevenue:\n          type: number\n        billingStatus:\n          type: string\n    CustomerSummary:\n      type: object\n      properties:\n        customerId:\n          type: string\n        name:\n          type: string\n        owner:\n          type: string\n        contractStatus:\n          type: string\n        renewalDate:\n          type: string\n          nullable: true\n        recentOrders:\n          type: array\n          items:\n            type: object\n        openIssues:\n          type: integer\n        latestIssueSummary:\n          type: string\n"
+      }
+    }
+  },
+  "credentialProviderConfigurations": [
+    {
+      "credentialProviderType": "API_KEY",
+      "credentialProvider": {
+        "apiKeyCredentialProvider": {
+          "providerArn": "arn:aws:bedrock-agentcore:ap-northeast-2:654251711600:token-vault/default/apikeycredentialprovider/agentcore-datadog-poc-rest-api-key",
+          "credentialParameterName": "x-api-key",
+          "credentialLocation": "HEADER"
+        }
+      }
+    }
+  ]
+}

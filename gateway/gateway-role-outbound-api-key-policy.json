@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowGatewayWorkloadIdentityToken",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetWorkloadAccessToken"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowGatewayReadApiKeyProvider",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetResourceApiKey"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowGatewayReadApiKeySecret",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:ap-northeast-2:654251711600:secret:bedrock-agentcore-identity!default/apikey/agentcore-datadog-poc-rest-api-key-2d903dcf-sgzJJ5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: AgentCore Customer Adapter
+  version: 0.1.0
+  description: Minimal OpenAPI spec for Bedrock AgentCore Gateway demo.
+servers:
+  - url: https://2sos7v5znh.execute-api.ap-northeast-2.amazonaws.com
+paths:
+  /ping:
+    get:
+      operationId: ping
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+  /customers/{customerId}:
+    get:
+      operationId: getCustomer
+      summary: Get a customer profile
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Customer profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Customer not found
+  /customers/{customerId}/contracts:
+    get:
+      operationId: getCustomerContracts
+      summary: Get active contracts for a customer
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Contracts for the customer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  customerId:
+                    type: string
+                  contracts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Contract'
+        '404':
+          description: Customer not found
+  /customers/{customerId}/summary:
+    get:
+      operationId: getCustomerSummary
+      summary: Get a compact business summary for agent responses
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: include_orders
+          in: query
+          schema:
+            type: boolean
+            default: true
+        - name: include_issues
+          in: query
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Customer summary for the agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSummary'
+        '404':
+          description: Customer not found
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        customerId:
+          type: string
+        name:
+          type: string
+        segment:
+          type: string
+        owner:
+          type: string
+        status:
+          type: string
+        lastContactedAt:
+          type: string
+        riskLevel:
+          type: string
+        openIssues:
+          type: integer
+    Contract:
+      type: object
+      properties:
+        contractId:
+          type: string
+        product:
+          type: string
+        status:
+          type: string
+        renewalDate:
+          type: string
+        monthlyRecurringRevenue:
+          type: number
+        billingStatus:
+          type: string
+    CustomerSummary:
+      type: object
+      properties:
+        customerId:
+          type: string
+        name:
+          type: string
+        owner:
+          type: string
+        contractStatus:
+          type: string
+        renewalDate:
+          type: string
+          nullable: true
+        recentOrders:
+          type: array
+          items:
+            type: object
+        openIssues:
+          type: integer
+        latestIssueSummary:
+          type: string
